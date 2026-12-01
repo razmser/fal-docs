@@ -76,7 +76,7 @@ The docs are organized into three main areas depending on how you use fal. Model
 >
 > Step-by-step tutorials for image, video, and audio generation
 
-> [card] [Changelog](../../changelog.md)
+> [card] [Changelog](https://fal.ai/changelog)
 >
 > Platform updates and new features
 

@@ -77,7 +77,6 @@
     "api-reference/python-sdk/fal-toolkit.md": "https://fal.ai/docs/api-reference/python-sdk/fal-toolkit.md",
     "api-reference/python-sdk/fal.md": "https://fal.ai/docs/api-reference/python-sdk/fal.md",
     "api-reference/python-sdk/pyproject-toml.md": "https://fal.ai/docs/api-reference/python-sdk/pyproject-toml.md",
-    "changelog.md": "https://fal.ai/docs/changelog.md",
     "documentation.md": "https://fal.ai/docs/documentation.md",
     "documentation/agent.md": "https://fal.ai/docs/documentation/agent.md",
     "documentation/agent/access-and-pricing.md": "https://fal.ai/docs/documentation/agent/access-and-pricing.md",

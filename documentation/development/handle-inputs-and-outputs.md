@@ -952,6 +952,36 @@ class MyInput(FalBaseModel):
 | `ui.hint` | Helper text shown below the field |
 | `ui.frozen` | Field is read-only with an "API only" badge |
 | `ui.important` | Field appears in the main form section |
+| `ui.compare_with` | On an output field, names the input field for a before-and-after view. See [Before and After Comparison](#before-and-after-comparison). |
+
+### Before and After Comparison
+
+Add `ui.compare_with` to an output field to show the result next to the input in the Playground. The value is the name of an input field. For a video output, the Playground shows a drag handle over the playing video. For an image output, the Playground shows the image slider.
+
+```python theme={null}
+from pydantic import BaseModel, Field
+from fal.toolkit import Video
+
+class EnhanceInput(BaseModel):
+    video_url: str = Field(description="Clip to enhance")
+
+class EnhanceOutput(BaseModel):
+    video: Video = Field(json_schema_extra={"ui": {"compare_with": "video_url"}})
+```
+
+This property works for private Serverless apps and for public apps. You do not need to upgrade the fal SDK.
+
+The Playground shows the before-and-after view only when these conditions are true:
+
+* The input field has the same media kind as the output: a video input for a video output, an image input for an image output. Name the input so it ends in `video_url` or `image_url`, or set `ui.field` to `"video"` or `"image"` on it. For a list of URLs, the Playground compares against the first URL.
+* The input URL is an uploaded file, a fal media URL, or an `https` URL on a different site. The Playground ignores URLs on its own site.
+* The result is one video or one image. GIF video results and results with more than one output show no before-and-after view.
+
+The before-and-after view appears only in the Playground. The request history and the request details do not show the view.
+
+> [!WARNING]
+>
+> On Pydantic v2, do not set `ui=` and `json_schema_extra` on the same field. If you set both, Pydantic drops the `ui` value. Put all `ui` keys in `json_schema_extra`.
 
 ### Field Grouping
 

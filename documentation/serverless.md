@@ -127,7 +127,7 @@ Observability is built in. [App Analytics](serverless/observability/app-analytic
 
 If you are new to fal, start with the [Quick Start](development/getting-started/quick-start.md), which walks through building and deploying a Hello World app in under two minutes. The [Deploy Your First Image Generator](development/getting-started/deploy-your-first-image-generator.md) tutorial applies the same workflow to a real Stable Diffusion XL model. Once you are comfortable with the basics, the [App Lifecycle](development/app-lifecycle.md) page explains how apps are structured, where code runs, and how runners start up and shut down.
 
-For more deployment examples covering text-to-image, video, speech, ComfyUI, and custom containers, browse the [Examples](../examples.md#deploying-models) section. For recent platform updates, check the [Changelog](../changelog.md) or watch the overview below.
+For more deployment examples covering text-to-image, video, speech, ComfyUI, and custom containers, browse the [Examples](../examples.md#deploying-models) section. For recent platform updates, check the [Changelog](https://fal.ai/changelog) or watch the overview below.
 
 From Alert to Root Cause
 

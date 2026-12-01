@@ -2,7 +2,7 @@
 
 Markdown mirror of [fal.ai's documentation](https://fal.ai/docs/documentation).
 
-Contains **523 pages**, discovered from the [page index](https://fal.ai/docs/llms.txt) and [supplementary index](https://fal.ai/docs/sitemap.xml).
+Contains **522 pages**, discovered from the [page index](https://fal.ai/docs/llms.txt) and [supplementary index](https://fal.ai/docs/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -87,7 +87,6 @@ Generated files are replaced by the next successful sync. Original content belon
 - [fal.toolkit](api-reference/python-sdk/fal-toolkit.md)
 - [fal](api-reference/python-sdk/fal.md)
 - [pyproject.toml Reference](api-reference/python-sdk/pyproject-toml.md)
-- [Product Changelog](changelog.md)
 - [Documentation](documentation.md)
 - [Introduction to fal Agent](documentation/agent.md)
 - [Access and pricing](documentation/agent/access-and-pricing.md)
