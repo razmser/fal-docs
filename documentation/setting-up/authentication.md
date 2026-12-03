@@ -107,4 +107,4 @@ If you see a response with an image URL, your key is working correctly.
 
 ## Team Keys
 
-If you're part of a team, make sure to select your team in the top-left corner of the dashboard before creating a key. Keys are scoped to the account (personal or team) that created them.
+If you're part of a team, make sure to select your team in the top-right corner of the dashboard before creating a key. Keys are scoped to the account (personal or team) that created them.

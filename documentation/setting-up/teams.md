@@ -32,7 +32,7 @@ Teams can exist on their own (standalone) or as children of an [organization](..
 
 **1. Open the team menu**
 
-Click your account name in the top-left of the
+Click your account name in the top-right of the
 [Dashboard](https://fal.ai/dashboard) and select **Create Team**.
 
 **2. Name your team**
@@ -96,7 +96,7 @@ Each team member is assigned one of five roles that control what they can do in 
 
 Roles and key presets draw on one permission model. A role grants permissions to a person in the dashboard. A preset grants permissions to a key. The two callers are different, so their permissions can differ. A Developer-role member cannot create keys in the dashboard. The same member can use a team key on the `SERVERLESS` preset to run `fal deploy`.
 
-API keys belong to the team, not to individual members. Any team member can use a team API key, and only Admins can create or delete one. When you create a key, select the correct team in the top-left of the dashboard. See [Key permissions](../model-apis/authentication/key-based.md#permissions) for the available presets.
+API keys belong to the team, not to individual members. Any team member can use a team API key, and only Admins can create or delete one. When you create a key, select the correct team in the top-right of the dashboard. See [Key permissions](../model-apis/authentication/key-based.md#permissions) for the available presets.
 
 When you use `fal auth login` and select a team, each request carries your individual identity within the team.
 

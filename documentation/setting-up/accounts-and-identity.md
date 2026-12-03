@@ -58,13 +58,13 @@ When you create a key, you select a preset that controls what the key can reach.
 
 > [!WARNING]
 >
-> API keys belong to **accounts**, not people. A team's API key is shared by all team members and accesses that team's resources. When creating a key, make sure the correct account is selected in the top-left corner of the dashboard.
+> API keys belong to **accounts**, not people. A team's API key is shared by all team members and accesses that team's resources. When creating a key, make sure the correct account is selected in the top-right corner of the dashboard.
 
 ## Switching Between Accounts
 
 All operations, including API calls, deployments, and billing, happen under whichever account is active. You can switch accounts in two ways depending on how you interact with fal.
 
-In the [dashboard](https://fal.ai/dashboard), select the account in the top-left corner. This controls which account's resources you see and which account new API keys are scoped to.
+In the [dashboard](https://fal.ai/dashboard), select the account in the top-right corner. This controls which account's resources you see and which account new API keys are scoped to.
 
 If you're using the fal CLI, you have two options. The recommended approach is [`fal auth login`](../../api-reference/cli/auth.md), which opens a browser-based login flow and lets you select your team account interactively. Alternatively, use [`fal teams set`](../../api-reference/cli/teams.md) to switch the active account for all subsequent commands, or pass `--team` on any command.
 

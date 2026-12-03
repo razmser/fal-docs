@@ -71,7 +71,7 @@ This opens your browser to authenticate with fal. Once complete, your credential
 
 ### Option 2: API Key
 
-Create an API key at [API Keys](https://fal.ai/dashboard/keys) on the `SERVERLESS` preset. For full CLI access, use the `FULL` preset. See [Key permissions](../../model-apis/authentication/key-based.md#permissions). If creating a key for a team, make sure to select your team on the top left corner.
+Create an API key at [API Keys](https://fal.ai/dashboard/keys) on the `SERVERLESS` preset. For full CLI access, use the `FULL` preset. See [Key permissions](../../model-apis/authentication/key-based.md#permissions). If creating a key for a team, make sure to select your team in the top-right corner.
 
 Set it as an environment variable:
 
