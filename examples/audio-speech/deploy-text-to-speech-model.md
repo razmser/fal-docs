@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy a Text-to-Speech Model
+# Deploy a Text-to-Speech (TTS) Model as an API
 
-> This example demonstrates how to build a comprehensive text-to-speech service using Kokoro, showcasing CPU-efficient deployment, multi-language support, multiple endpoints with shared logic, and advanced audio processing techniques.
+> Deploy the Kokoro text-to-speech model as an API on fal Serverless. It runs on CPU, supports many languages, and shares logic across several endpoints.
 
 ## 🚀 Try this Example
 
@@ -44,7 +44,7 @@ fal auth login
 
 3. Copy the code below into `kokoro.py`
 
-```python kokoro.py wrap theme={null}
+```python kokoro.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 from typing import Literal
 
 import fal
@@ -278,7 +278,7 @@ class Kokoro(fal.App):
 ...  # Define the rest of the languages as endpoints similarly
 ```
 
-```toml pyproject.toml wrap theme={null}
+```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 [project]
 name = "kokoro-demo"
 version = "0.1.0"

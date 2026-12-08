@@ -16,7 +16,7 @@
 > - [Pricing](../serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
@@ -127,6 +127,8 @@ class MyApp(fal.App):
    * `min_concurrency=5`, `keep_alive=300` (inherited from step 2)
 4. **Deploy with reset** (`fal deploy --reset-scale`):
    * `min_concurrency=1`, `keep_alive=60` (reset to code)
+
+For production traffic, you can also [reserve a baseline of GPUs and burst above it](../serverless/reservations.md). The reserved baseline runs on warm runners, so baseline traffic has no cold starts.
 
 > [card] [Parameter Reference](scale-your-application.md)
 >

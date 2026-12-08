@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy a Text-to-Image Model
+# Deploy an Image Generation Model as an API
 
-> Deploy a text-to-image API on fal Serverless with the Sana diffusion models. Define input and output models, a standard endpoint, and a faster sprint endpoint.
+> Deploy the Sana text-to-image models as an API on fal Serverless. Define typed inputs and outputs, a standard endpoint, and a faster sprint endpoint.
 
 This example demonstrates how to build a production-ready text-to-image API using the fal SDK with the Sana diffusion models. We'll create two endpoints: a standard endpoint and a faster "sprint" endpoint that shares resources efficiently.
 
@@ -46,7 +46,7 @@ fal auth login
 
 3. Copy the code below into `sana.py`
 
-```python sana.py wrap theme={null}
+```python sana.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 # Only import the python bundled packages, fal and fastapi in the global scope, app specific imports must be inside a function
 import math
 from typing import Literal
@@ -321,7 +321,7 @@ class Sana(fal.App):
 # To test the sprint endpoint, visit https://fal.ai/dashboard/sdk/fal-ai/9fe9b6fc-534d-4926-95b1-87b7f15a67de/sprint
 ```
 
-```toml pyproject.toml wrap theme={null}
+```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 [project]
 name = "sana-demo"
 version = "0.1.0"

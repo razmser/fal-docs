@@ -16,7 +16,7 @@
 > - [Pricing](pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
@@ -48,6 +48,10 @@ See [Runners](../deployment/runners.md) for full details on each state and trans
 ## GPU count multiplier
 
 Multi-GPU instances are billed as `gpu_count x duration`. For example, a runner using 2x A100 GPUs for 60 seconds is billed as 120 GPU-seconds.
+
+## Reserved capacity
+
+For production workloads, you can reserve GPUs for a contract term at a lower rate than on-demand. At peak, your app bursts above the reservation. See [Reserved GPU Capacity and Burst](reservations.md) to compare reserved vs on-demand GPU capacity.
 
 ## Monitoring your usage
 

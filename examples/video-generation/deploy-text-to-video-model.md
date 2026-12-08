@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy a Text-to-Video Model
+# Deploy a Video Generation Model (Wan 2.1) as an API
 
-> This example demonstrates how to build a sophisticated text-to-video generation service using Wan2.1, showcasing advanced techniques including custom safety checking with multiple AI models, prompt expansion using LLMs, video tensor processing, and comprehensive integration of multiple fal services within a single application.
+> Deploy Wan 2.1 text-to-video as an API on fal Serverless. The app combines safety checks, LLM prompt expansion, and video processing in one service.
 
 ## 🚀 Try this Example
 
@@ -44,7 +44,7 @@ fal auth login
 
 3. Copy the code below into `wan.py`
 
-```python wan.py wrap theme={null}
+```python wan.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 import os
 import random
 import tempfile
@@ -328,7 +328,7 @@ class Wan(fal.App):
             return WanT2VResponse(video=File.from_path(save_path), seed=seed)
 ```
 
-```toml pyproject.toml wrap theme={null}
+```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 [project]
 name = "wan-demo"
 version = "0.1.0"

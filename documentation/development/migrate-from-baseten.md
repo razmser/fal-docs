@@ -16,13 +16,13 @@
 > - [Pricing](../serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Migrate from Baseten: Move Truss Models to fal
+# Baseten Alternative: Migrate from Baseten to fal
 
-> Move Baseten Truss models, custom servers, and Chains to fal. Map load and predict, config.yaml, GPUs, secrets, autoscaling, and CLI commands.
+> Move Baseten Truss models, custom servers, and Chains to fal and deploy them as APIs. Map load and predict, config.yaml, GPUs, secrets, and autoscaling.
 
 If you have been serving models on Baseten with [Truss](https://docs.baseten.co/development/model/overview), this guide maps Baseten concepts to their fal equivalents and shows how to convert your code. The core idea is similar: both platforms wrap a Python class with a startup hook and a request handler, then scale it behind a managed HTTP API. The main differences are that fal keeps configuration in the Python class rather than a separate `config.yaml`, and that a `fal.App` serves as many named endpoints as you declare rather than a single `predict` route.
 

@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy NVIDIA Cosmos Robot World Model with WMA
+# Deploy a Robot World Model (NVIDIA Cosmos) for Robotics
 
-> Deploy NVIDIA Cosmos3-Edge-Policy-DROID, a robot policy and world model, on one H100. Send an instruction and robot state, and get actions and predicted video.
+> Deploy NVIDIA Cosmos3-Edge-Policy-DROID, a robot policy and world model, on one H100. Send an instruction and the robot state, and get robot actions and predicted video.
 
 This example deploys [Cosmos3-Edge-Policy-DROID](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID), a 4B robot policy and world model from NVIDIA, on one H100 with the [WMA SDK](../../documentation/development/wma.md).
 For each text instruction and robot state, the model returns a 32-step action chunk and a predicted video of what the robot will see.

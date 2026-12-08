@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy Moshi Real-time Voice Chat with WMA
+# Deploy a Real-time Voice AI Model (Moshi) with WebRTC
 
-> Deploy Moshi, a full-duplex speech-to-speech model, as a real-time voice chat app on one H100. Stream audio over WebRTC with the fal WMA SDK.
+> Deploy Moshi, a full-duplex speech-to-speech model, as a real-time voice AI app on one H100. Stream audio over WebRTC with the fal WMA SDK.
 
 This example deploys [Moshi](https://github.com/kyutai-labs/moshi), a full-duplex speech-to-speech model from Kyutai, as a real-time voice chat app on one H100 with the [WMA SDK](../../documentation/development/wma.md).
 The browser sends its microphone over WebRTC. The app streams Moshi's voice back as a live audio track and sends Moshi's words as text messages.

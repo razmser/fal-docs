@@ -16,7 +16,7 @@
 > - [Pricing](pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
@@ -49,6 +49,10 @@ Common questions about deploying and running your own apps on fal Serverless. Fo
 > [accordion] Am I billed for idle runners?
 >
 > Yes. Runners in the `IDLE` state are billed at the same per-second rate as running requests. The `keep_alive` setting controls how long a runner stays alive after finishing its last request. Set `keep_alive = 0` to shut down immediately after each request, or use `min_concurrency` to keep warm runners available. See [Optimizing Costs](optimizations/optimizing-costs.md) for strategies to balance cost and cold starts.
+
+> [accordion] Can I reserve GPU capacity?
+>
+> Yes. A reservation gives you guaranteed GPUs for a contract term at a lower rate than on-demand. You pay for reserved GPUs whether they are busy or not. Above the reservation, your app bursts onto the shared pool at peak. The reserved baseline runs on warm runners, so baseline traffic has no cold starts. See [Reserved GPU Capacity and Burst](reservations.md) to compare the options.
 
 > [accordion] What GPU types are available?
 >

@@ -16,7 +16,7 @@
 > - [Pricing](../../serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
@@ -108,6 +108,8 @@ The submit response includes the `request_id` and convenience URLs for tracking 
 
 These URLs use only the owner and the app (`fal-ai/flux`), not the full model ID. A URL that contains the endpoint path, for example `fal-ai/flux/schnell/requests/...`, returns `405`. Use the URLs from the submit response. If you build a URL yourself, use only the owner and the app.
 
+A submit response can also include `user_queued_count`. It counts your pending requests for this app. The count includes the new request.
+
 Store the `request_id` if you need to check status or retrieve results later, even from a different process.
 
 ***
@@ -189,11 +191,16 @@ The response shape depends on the current status:
 
 | Field | Description |
 | - | - |
-| `queue_position` | Number of requests ahead of yours (only when `IN_QUEUE`) |
+| `queue_position` | Number of requests ahead of yours (only when `IN_QUEUE`). If the response also has `user_queue_position`, this value is an estimate across all users of the app. |
+| `user_queue_position` | Number of your own requests for this app that are ahead of this one. `0` means that your request is next. It is present only while the request waits in your queue. The submit response also includes it. |
 | `logs` | Request logs, when requested and available to the app owner. Empty for non-owner callers. |
 | `metrics.inference_time` | Seconds the runner spent processing (only when `COMPLETED`) |
 | `error` | A human-readable error message, present only if the request failed (only when `COMPLETED`) |
 | `error_type` | A machine-readable error type string, present only if the request failed. See [Request Error Types](../request-errors.md) for the full list of values. |
+
+The estimate can increase or decrease between status requests.
+If the estimate is unavailable, `queue_position` uses `user_queue_position`.
+If neither position is available in a submit response, `queue_position` is zero.
 
 ***
 

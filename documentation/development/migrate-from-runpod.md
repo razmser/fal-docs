@@ -16,13 +16,13 @@
 > - [Pricing](../serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Migrate from RunPod Serverless
+# RunPod Alternative: Migrate from RunPod to fal
 
-> Convert a RunPod handler to a fal.App. Map workers, idle timeout, network volumes, and /run endpoints, then deploy without writing a Dockerfile.
+> Convert a RunPod Serverless handler to a fal.App and deploy it as an API. Map workers, idle timeout, network volumes, and /run endpoints, with no Dockerfile.
 
 If you have been running serverless GPU workloads on RunPod, this guide maps RunPod concepts to their fal equivalents and shows how to convert your code. The core ideas are similar: both platforms run your code on GPU machines that scale based on demand. The main difference is that RunPod uses a handler function pattern with explicit Docker builds, while fal uses a class-based `fal.App` with automatic container builds.
 

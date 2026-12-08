@@ -16,13 +16,13 @@
 > - [Pricing](../serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Migrate a Cog Model or Custom Container to fal
+# Replicate Alternative: Migrate from Replicate to fal
 
-> Run an existing Cog image or Dockerfile on fal Serverless. Learn what changes, how long a migration takes, and how per-second GPU billing works.
+> Run an existing Cog image or Dockerfile from Replicate on fal Serverless. Learn what changes, how long a migration takes, and how per-second GPU billing and cold starts work.
 
 fal Serverless runs custom containers. You can build your app from your own Dockerfile, or you can run an existing container image from Docker Hub or a private registry. A model that you packaged with [Cog](https://github.com/replicate/cog) is a container image, so it can run on fal.
 

@@ -16,13 +16,13 @@
 > - [Pricing](../../documentation/serverless/pricing.md): Per-second billing and the runner states that are billed.
 > - [Scaling Parameter Reference](../../documentation/deployment/scale-your-application.md): Parameters that control runners, concurrency, and scale to zero.
 > - [Optimizing Cold Starts](../../documentation/serverless/optimizations/optimize-cold-starts.md): Causes of cold starts and ways to make them shorter.
-> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, realtime, and multi-GPU workloads.
+> - [Examples](../../examples.md): Complete Serverless apps for image, video, audio, 3D, real-time, multi-GPU, and LLM workloads, and for open-source models from Hugging Face.
 > - [Migrating to fal](../../documentation/development/migrating-to-fal.md): Guides to move an existing Docker server or an app from another platform to fal.
 > fal Serverless deploys need access that the fal team approves for each account. Request access at https://fal.ai/dashboard/serverless-get-started.
 
-# Deploy Multi-GPU Inference
+# Scale Image Generation Across Multiple GPUs
 
-> Learn how to build a multi-GPU image generation service using data parallelism with Stable Diffusion XL, including real-time streaming and distributed worker coordination.
+> Deploy SDXL image generation across multiple GPUs with data parallelism. The app streams real-time previews and coordinates the workers on each GPU.
 
 This tutorial demonstrates how to leverage multiple GPUs for parallel image generation using the `fal.distributed` module. We'll build a production-ready SDXL service that generates multiple image variations simultaneously and supports real-time streaming.
 
@@ -50,7 +50,7 @@ fal auth login
 
 3. Copy the code below into `parallel_sdxl.py`
 
-```python parallel_sdxl.py wrap theme={null}
+```python parallel_sdxl.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 from math import floor, sqrt
 from typing import TYPE_CHECKING, Any
 
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     app()
 ```
 
-```toml pyproject.toml theme={null}
+```toml pyproject.toml theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_backend"
