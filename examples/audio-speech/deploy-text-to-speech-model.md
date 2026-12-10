@@ -44,7 +44,7 @@ fal auth login
 
 3. Copy the code below into `kokoro.py`
 
-```python kokoro.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```python kokoro.py wrap theme={null}
 from typing import Literal
 
 import fal
@@ -278,7 +278,7 @@ class Kokoro(fal.App):
 ...  # Define the rest of the languages as endpoints similarly
 ```
 
-```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```toml pyproject.toml wrap theme={null}
 [project]
 name = "kokoro-demo"
 version = "0.1.0"

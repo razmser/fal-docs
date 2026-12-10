@@ -50,7 +50,7 @@ fal auth login
 
 3. Copy the code below into `parallel_sdxl.py`
 
-```python parallel_sdxl.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```python parallel_sdxl.py wrap theme={null}
 from math import floor, sqrt
 from typing import TYPE_CHECKING, Any
 
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     app()
 ```
 
-```toml pyproject.toml theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```toml pyproject.toml theme={null}
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_backend"

@@ -228,7 +228,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Available Models](documentation/model-apis/models.md)
 - [Model APIs: Generate Images, Video, and Audio](documentation/model-apis/overview.md)
 - [Playground](documentation/model-apis/playground.md)
-- [Model API Pricing: Billing Units and Pricing API](documentation/model-apis/pricing.md)
+- [Model API Pricing: Billing Units, Estimates and Pricing API](documentation/model-apis/pricing.md)
 - [Request Error Types](documentation/model-apis/request-errors.md)
 - [Request Tags](documentation/model-apis/request-tags.md)
 - [Sandbox](documentation/model-apis/sandbox.md)

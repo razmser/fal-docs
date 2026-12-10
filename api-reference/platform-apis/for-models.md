@@ -45,7 +45,7 @@ The Platform APIs provide the following endpoints for managing Model APIs:
 
 > [card] [Estimate Cost](../../platform-apis/v1/models/pricing/estimate.md)
 >
-> Estimate costs for planned operations
+> Get the price of a request from its input before you run it
 
 > [card] [Usage](../../platform-apis/v1/models/usage.md)
 >

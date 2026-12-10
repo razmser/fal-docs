@@ -46,7 +46,7 @@ fal auth login
 
 3. Copy the code below into `sana.py`
 
-```python sana.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```python sana.py wrap theme={null}
 # Only import the python bundled packages, fal and fastapi in the global scope, app specific imports must be inside a function
 import math
 from typing import Literal
@@ -321,7 +321,7 @@ class Sana(fal.App):
 # To test the sprint endpoint, visit https://fal.ai/dashboard/sdk/fal-ai/9fe9b6fc-534d-4926-95b1-87b7f15a67de/sprint
 ```
 
-```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```toml pyproject.toml wrap theme={null}
 [project]
 name = "sana-demo"
 version = "0.1.0"

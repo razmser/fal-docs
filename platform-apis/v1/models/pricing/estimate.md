@@ -23,27 +23,28 @@
 # Estimate cost
 
 > 
-Computes cost estimates using one of two methods:
+Estimates what requests would cost before you run them.
 
-**1. Historical API Price** (`historical_api_price`):
-- Based on historical pricing per API call from past usage patterns
-- Takes `call_quantity` (number of API calls) per endpoint
-- Useful for estimating based on actual historical usage patterns
-- Example: "How much will 100 calls to flux/dev cost?"
+**Request-based estimates** (`items`): send each request's endpoint and
+input, and get back what it would cost if it succeeds. Each endpoint's own
+estimate reads the input to predict what the request uses (images, seconds,
+characters, ...), and fal's current price list for the endpoint prices it.
+Amounts are decimal strings in USD. `cost_subtotal` is the list price before
+any discount; your account's discount is applied at billing. An estimate is advisory, not a price
+lock, can differ slightly from the billed amount, and is never billed.
 
-**2. Unit Price** (`unit_price`):
-- Based on unit price × expected billing units from pricing service
-- Takes `unit_quantity` (number of billing units like images/videos) per endpoint
-- Useful when you know the expected output quantity
-- Example: "How much will 50 images from flux/dev cost?"
+- Up to 20 items per call, one request each
+- Items are priced on their own: one that can't be priced reports why in its
+  `error` and never fails the others
+- `status` is `partial` when something can't be predicted from the input
+  (see `warnings`); `cost_subtotal` then sums only what can
+- Endpoints without request-based pricing yet return `not_supported`
+
+**Deprecated:** `estimate_type` with `historical_api_price` (calls ×
+historical cost per call) or `unit_price` (units × one unit price). They keep
+working for now; use `items` instead.
 
 **Authentication:** Required. Users must provide a valid API key.
-Custom pricing or discounts may be applied based on account status.
-
-**Common Use Cases:**
-- Pre-calculate costs for batch operations
-- Display cost estimates in user interfaces
-- Budget planning and cost optimization
 
 See [fal.ai pricing](https://fal.ai/pricing) for more details.
     
@@ -73,44 +74,48 @@ paths:
       summary: Estimate cost
       description: >-
 
-        Computes cost estimates using one of two methods:
+        Estimates what requests would cost before you run them.
 
 
-        **1. Historical API Price** (`historical_api_price`):
+        **Request-based estimates** (`items`): send each request's endpoint and
 
-        - Based on historical pricing per API call from past usage patterns
+        input, and get back what it would cost if it succeeds. Each endpoint's
+        own
 
-        - Takes `call_quantity` (number of API calls) per endpoint
+        estimate reads the input to predict what the request uses (images,
+        seconds,
 
-        - Useful for estimating based on actual historical usage patterns
+        characters, ...), and fal's current price list for the endpoint prices
+        it.
 
-        - Example: "How much will 100 calls to flux/dev cost?"
+        Amounts are decimal strings in USD. `cost_subtotal` is the list price
+        before
+
+        any discount; your account's discount is applied at billing. An estimate
+        is advisory, not a price
+
+        lock, can differ slightly from the billed amount, and is never billed.
 
 
-        **2. Unit Price** (`unit_price`):
+        - Up to 20 items per call, one request each
 
-        - Based on unit price × expected billing units from pricing service
+        - Items are priced on their own: one that can't be priced reports why in
+        its
+          `error` and never fails the others
+        - `status` is `partial` when something can't be predicted from the input
+          (see `warnings`); `cost_subtotal` then sums only what can
+        - Endpoints without request-based pricing yet return `not_supported`
 
-        - Takes `unit_quantity` (number of billing units like images/videos) per
-        endpoint
 
-        - Useful when you know the expected output quantity
+        **Deprecated:** `estimate_type` with `historical_api_price` (calls ×
 
-        - Example: "How much will 50 images from flux/dev cost?"
+        historical cost per call) or `unit_price` (units × one unit price). They
+        keep
+
+        working for now; use `items` instead.
 
 
         **Authentication:** Required. Users must provide a valid API key.
-
-        Custom pricing or discounts may be applied based on account status.
-
-
-        **Common Use Cases:**
-
-        - Pre-calculate costs for batch operations
-
-        - Display cost estimates in user interfaces
-
-        - Budget planning and cost optimization
 
 
         See [fal.ai pricing](https://fal.ai/pricing) for more details.
@@ -123,7 +128,43 @@ paths:
         content:
           application/json:
             schema:
-              oneOf:
+              anyOf:
+                - type: object
+                  properties:
+                    items:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          endpoint_id:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The endpoint as you would call it, e.g.
+                              'xai/tts/v1'. Aliases are priced under the name
+                              called.
+                          input:
+                            type: object
+                            additionalProperties: {}
+                            description: >-
+                              The request body you would send to the endpoint.
+                              The endpoint's own estimate reads it to predict
+                              what the request uses.
+                        required:
+                          - endpoint_id
+                          - input
+                        additionalProperties: false
+                      minItems: 1
+                      maxItems: 20
+                      description: >-
+                        The requests to price, 1 to 20. Each is priced on its
+                        own: one that can't be priced never fails the others.
+                  required:
+                    - items
+                  additionalProperties: false
+                  description: >-
+                    Request-based estimate: prices each request from its input,
+                    as its endpoint would bill it.
                 - type: object
                   properties:
                     estimate_type:
@@ -185,13 +226,18 @@ paths:
                     billing units. Useful for estimating costs when you know the
                     expected output quantity.
               example:
-                estimate_type: historical_api_price
-                endpoints:
-                  fal-ai/flux/dev:
-                    call_quantity: 100
-                  fal-ai/flux/schnell:
-                    call_quantity: 50
+                items:
+                  - endpoint_id: xai/tts/v1
+                    input:
+                      text: Hello from fal
             examples:
+              items:
+                value:
+                  items:
+                    - endpoint_id: xai/tts/v1
+                      input:
+                        text: Hello from fal
+                summary: Request-based estimate
               historical:
                 value:
                   estimate_type: historical_api_price
@@ -200,7 +246,7 @@ paths:
                       call_quantity: 100
                     fal-ai/flux/schnell:
                       call_quantity: 50
-                summary: Historical API price estimate
+                summary: Historical API price estimate (deprecated)
               unit_price:
                 value:
                   estimate_type: unit_price
@@ -209,52 +255,405 @@ paths:
                       unit_quantity: 50
                     fal-ai/flux-pro:
                       unit_quantity: 25
-                summary: Unit price estimate
+                summary: Unit price estimate (deprecated)
       responses:
         '200':
           description: Cost estimates calculated successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  estimate_type:
-                    type: string
-                    enum:
-                      - historical_api_price
-                      - unit_price
-                    description: The type of estimate that was performed
-                  total_cost:
-                    type: number
-                    minimum: 0
-                    description: Total estimated cost across all endpoints
-                  currency:
-                    type: string
-                    minLength: 3
-                    maxLength: 3
-                    description: Three-letter currency code (ISO 4217, e.g., 'USD')
-                required:
-                  - estimate_type
-                  - total_cost
-                  - currency
-                description: Cost estimation response with total cost
-                example:
-                  estimate_type: historical_api_price
-                  total_cost: 3.75
-                  currency: USD
+                anyOf:
+                  - type: object
+                    properties:
+                      currency:
+                        type: string
+                        minLength: 3
+                        maxLength: 3
+                        description: Three-letter currency code (ISO 4217), 'USD'.
+                      estimated_at:
+                        type: string
+                        description: When the estimate was made (ISO 8601).
+                      status:
+                        type: string
+                        enum:
+                          - complete
+                          - partial
+                        description: complete only if every item is.
+                      confidence:
+                        type: string
+                        enum:
+                          - exact
+                          - approximate
+                          - unavailable
+                        description: >-
+                          exact: decided by the input. approximate: a successful
+                          run may bill a different amount. unavailable: can't be
+                          known before the run.
+                      cost_subtotal:
+                        type:
+                          - string
+                          - 'null'
+                        description: >-
+                          The items' sum; null when any item is unavailable, in
+                          USD as a decimal string with 9 places, at list price
+                          before any discount.
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            index:
+                              type: integer
+                              description: >-
+                                The item's position in the request; endpoint IDs
+                                can repeat.
+                            endpoint_id:
+                              type: string
+                              description: The endpoint as sent.
+                            count:
+                              type: integer
+                              description: Requests priced; always 1 for now.
+                            basis:
+                              type: string
+                              description: 'What the item was priced from: ''input''.'
+                            status:
+                              type: string
+                              enum:
+                                - complete
+                                - partial
+                                - unavailable
+                              description: >-
+                                complete: fully priced. partial: something can't
+                                be estimated, see warnings. unavailable: no
+                                quote, see error.
+                            warnings:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  type:
+                                    type: string
+                                    description: Machine-readable warning type.
+                                  message:
+                                    type: string
+                                    description: What the warning means.
+                                required:
+                                  - type
+                                  - message
+                              description: What couldn't be estimated, for a partial item.
+                            error:
+                              type:
+                                - object
+                                - 'null'
+                              properties:
+                                type:
+                                  type: string
+                                  enum:
+                                    - endpoint_not_found
+                                    - invalid_input
+                                    - not_supported
+                                    - quantity_unavailable
+                                    - estimate_unavailable
+                                  description: >-
+                                    Machine-readable reason. not_supported: the
+                                    endpoint has no request estimates yet.
+                                    estimate_unavailable: fal can't estimate the
+                                    endpoint right now.
+                                message:
+                                  type: string
+                                  description: Human-readable reason.
+                                errors:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      loc:
+                                        type: array
+                                        items:
+                                          anyOf:
+                                            - type: string
+                                            - type: number
+                                        description: Where in the input.
+                                      msg:
+                                        type: string
+                                        description: What is wrong.
+                                      type:
+                                        type: string
+                                        description: Machine-readable error type.
+                                      ctx:
+                                        type: object
+                                        additionalProperties: {}
+                                        description: Details of the constraint.
+                                      input:
+                                        description: The offending value.
+                                    required:
+                                      - loc
+                                      - msg
+                                      - type
+                                  description: For invalid_input, why the input is invalid.
+                              required:
+                                - type
+                                - message
+                              description: >-
+                                Why the item has no quote; null unless status is
+                                unavailable.
+                            cost_subtotal:
+                              type:
+                                - string
+                                - 'null'
+                              description: >-
+                                The request's price, in USD as a decimal string
+                                with 9 places, at list price before any
+                                discount.
+                            per_request:
+                              type:
+                                - object
+                                - 'null'
+                              properties:
+                                components:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      component_key:
+                                        type: integer
+                                        description: >-
+                                          Which of the formula's components this
+                                          is.
+                                      metric:
+                                        type: string
+                                        description: What is counted, e.g. 'characters'.
+                                      billing_unit:
+                                        type:
+                                          - object
+                                          - 'null'
+                                        properties:
+                                          kind:
+                                            type: string
+                                            description: >-
+                                              'unit', or 'block' for a unit of
+                                              several.
+                                          name:
+                                            type: string
+                                            description: The unit's name, e.g. 'character'.
+                                          size:
+                                            type: string
+                                            description: >-
+                                              For a block unit, how many of the
+                                              quantity's units it holds.
+                                        required:
+                                          - kind
+                                          - name
+                                        description: >-
+                                          The unit the rate is per; null when
+                                          unknown.
+                                      quantity:
+                                        type:
+                                          - string
+                                          - 'null'
+                                        description: >-
+                                          Decimal string; null when it can't be
+                                          predicted.
+                                      rate:
+                                        type:
+                                          - string
+                                          - 'null'
+                                        description: >-
+                                          Decimal string; null when it can't be
+                                          predicted.
+                                      dimensions:
+                                        type: array
+                                        items:
+                                          type: array
+                                          items:
+                                            type: string
+                                        description: >-
+                                          Name and value pairs that select the
+                                          rate, e.g. ['resolution', '2K'].
+                                      amount:
+                                        type:
+                                          - string
+                                          - 'null'
+                                        description: >-
+                                          Decimal string; null when the quantity
+                                          or rate is.
+                                      confidence:
+                                        type: string
+                                        enum:
+                                          - exact
+                                          - approximate
+                                          - unavailable
+                                        description: >-
+                                          exact: decided by the input.
+                                          approximate: a successful run may bill a
+                                          different amount. unavailable: can't be
+                                          known before the run.
+                                    required:
+                                      - component_key
+                                      - metric
+                                      - billing_unit
+                                      - quantity
+                                      - rate
+                                      - dimensions
+                                      - amount
+                                      - confidence
+                                  description: >-
+                                    What one request uses and what each part
+                                    costs.
+                                cost_subtotal:
+                                  type: string
+                                  description: >-
+                                    One request's known amounts summed, in USD
+                                    as a decimal string with 9 places, at list
+                                    price before any discount.
+                                clamped:
+                                  type:
+                                    - string
+                                    - 'null'
+                                  description: >-
+                                    'minimum' or 'maximum' when that bound set
+                                    cost_subtotal; null when neither did.
+                                confidence:
+                                  type: string
+                                  enum:
+                                    - exact
+                                    - approximate
+                                    - unavailable
+                                  description: >-
+                                    exact: decided by the input. approximate: a
+                                    successful run may bill a different amount.
+                                    unavailable: can't be known before the run.
+                                known_confidence:
+                                  type: string
+                                  enum:
+                                    - exact
+                                    - approximate
+                                    - unavailable
+                                  description: The confidence of the parts that are known.
+                                minimum:
+                                  type:
+                                    - string
+                                    - 'null'
+                                  description: >-
+                                    The price's lower bound, if the pricing has
+                                    one.
+                                maximum:
+                                  type:
+                                    - string
+                                    - 'null'
+                                  description: >-
+                                    The price's upper bound, if the pricing has
+                                    one.
+                              required:
+                                - components
+                                - cost_subtotal
+                                - clamped
+                                - confidence
+                                - known_confidence
+                                - minimum
+                                - maximum
+                              description: >-
+                                One request's price; null when status is
+                                unavailable.
+                            priced_as:
+                              type:
+                                - string
+                                - 'null'
+                              description: The endpoint whose pricing priced the item.
+                          required:
+                            - index
+                            - endpoint_id
+                            - count
+                            - basis
+                            - status
+                            - warnings
+                            - error
+                            - cost_subtotal
+                            - per_request
+                            - priced_as
+                        description: In request order.
+                    required:
+                      - estimated_at
+                      - status
+                      - confidence
+                      - cost_subtotal
+                      - items
+                    description: >-
+                      Request-based estimate: what each request would cost if it
+                      succeeds, before percentage discounts. Advisory, not a
+                      price lock; estimating is never billed.
+                  - type: object
+                    properties:
+                      estimate_type:
+                        type: string
+                        enum:
+                          - historical_api_price
+                          - unit_price
+                        description: The type of estimate that was performed
+                      total_cost:
+                        type: number
+                        minimum: 0
+                        description: Total estimated cost across all endpoints
+                      currency:
+                        type: string
+                        minLength: 3
+                        maxLength: 3
+                        description: Three-letter currency code (ISO 4217, e.g., 'USD')
+                    required:
+                      - estimate_type
+                      - total_cost
+                      - currency
+                    description: Cost estimation response with total cost
+                    deprecated: true
               examples:
+                items:
+                  value:
+                    currency: USD
+                    estimated_at: '2026-11-25T17:14:40.118Z'
+                    status: complete
+                    confidence: exact
+                    cost_subtotal: '0.000210000'
+                    items:
+                      - index: 0
+                        endpoint_id: xai/tts/v1
+                        count: 1
+                        basis: input
+                        status: complete
+                        warnings: []
+                        error: null
+                        cost_subtotal: '0.000210000'
+                        per_request:
+                          components:
+                            - component_key: 0
+                              metric: characters
+                              billing_unit:
+                                kind: unit
+                                name: character
+                              quantity: '14'
+                              rate: '0.000015'
+                              dimensions: []
+                              amount: '0.00021'
+                              confidence: exact
+                          cost_subtotal: '0.000210000'
+                          clamped: null
+                          confidence: exact
+                          known_confidence: exact
+                          minimum: null
+                          maximum: null
+                        priced_as: xai/tts/v1
+                  summary: Request-based estimate result
                 historical:
                   value:
                     estimate_type: historical_api_price
                     total_cost: 3.75
                     currency: USD
-                  summary: Historical API price estimate result
+                  summary: Historical API price estimate result (deprecated)
                 unit_price:
                   value:
                     estimate_type: unit_price
                     total_cost: 1.88
                     currency: USD
-                  summary: Unit price estimate result
+                  summary: Unit price estimate result (deprecated)
         '400':
           description: Invalid request parameters
           content:

@@ -108,7 +108,7 @@ fal auth login
 
 4. Copy the code below into `comfyui_sdxl_turbo.py`:
 
-```python theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```python theme={null}
 import json
 import random
 import subprocess

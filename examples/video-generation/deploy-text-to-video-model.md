@@ -44,7 +44,7 @@ fal auth login
 
 3. Copy the code below into `wan.py`
 
-```python wan.py wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```python wan.py wrap theme={null}
 import os
 import random
 import tempfile
@@ -328,7 +328,7 @@ class Wan(fal.App):
             return WanT2VResponse(video=File.from_path(save_path), seed=seed)
 ```
 
-```toml pyproject.toml wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+```toml pyproject.toml wrap theme={null}
 [project]
 name = "wan-demo"
 version = "0.1.0"
